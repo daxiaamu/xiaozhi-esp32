@@ -1,0 +1,10 @@
+{
+    "type": "nicemcu-s3-2.8ips",
+    "target": "esp32s3",
+    "builds": [
+        {
+            "name": "nicemcu-s3-2.8ips",
+            "sdkconfig_append": []
+        }
+    ]
+}

@@ -367,6 +367,9 @@ choice BOARD_TYPE
     config BOARD_TYPE_MOVECALL_MOJI2_ESP32C5
         bool "Movecall Moji 2.0"
         depends on IDF_TARGET_ESP32C5
+    config BOARD_TYPE_NICEMCU_S3_2_8IPS
+        bool "NiceMCU-S3-2.8IPS"
+        depends on IDF_TARGET_ESP32S3
     config BOARD_TYPE_XINGZHI_ABS_2_0
         bool "Nologo Xingzhi ABS 2.0 (无名科技星智)"
         depends on IDF_TARGET_ESP32S3
