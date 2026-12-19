@@ -47,8 +47,15 @@ def get_project_version() -> Optional[str]:
     return None
 
 
+def _idf_command() -> list[str]:
+    idf_path = os.environ.get("IDF_PATH")
+    if os.name == "nt" and idf_path:
+        return [sys.executable, str(Path(idf_path) / "tools" / "idf.py")]
+    return ["idf.py"]
+
+
 def _run_idf(*args: str, preview: bool = False) -> None:
-    command = ["idf.py"]
+    command = _idf_command()
     if preview:
         command.append("--preview")
     command.extend(args)
@@ -369,7 +376,7 @@ def _detect_idf_version() -> tuple[int, int, int]:
 
     try:
         output = subprocess.run(
-            ["idf.py", "--version"],
+            [*_idf_command(), "--version"],
             check=True,
             capture_output=True,
             text=True,

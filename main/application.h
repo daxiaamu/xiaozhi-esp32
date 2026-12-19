@@ -107,6 +107,8 @@ public:
 
     void Reboot();
     void WakeWordInvoke(const std::string& wake_word);
+    // Initiate a conversation from a short device event without using wake-word audio.
+    void InvokeText(const std::string& text);
     bool UpgradeFirmware(const std::string& url, const std::string& version = "");
     bool CanEnterSleepMode();
     void SendMcpMessage(const std::string& payload);
@@ -160,8 +162,8 @@ private:
     void HandleActivationDoneEvent();
     void HandleWakeWordDetectedEvent();
     void ContinueOpenAudioChannel(ListeningMode mode);
-    void BeginWakeWordInvoke(const std::string& wake_word);
-    void ContinueWakeWordInvoke(const std::string& wake_word);
+    void BeginWakeWordInvoke(const std::string& wake_word, bool include_audio = true);
+    void ContinueWakeWordInvoke(const std::string& wake_word, bool include_audio);
     void StartListeningAudio();
     void ConfigureWakeWordForListening();
 

@@ -842,9 +842,11 @@ void Application::HandleWakeWordDetectedEvent() {
     }
 }
 
-void Application::BeginWakeWordInvoke(const std::string& wake_word) {
+void Application::BeginWakeWordInvoke(const std::string& wake_word, bool include_audio) {
     // Must run in the main task with the device in idle state
-    audio_service_.EncodeWakeWord();
+    if (include_audio) {
+        audio_service_.EncodeWakeWord();
+    }
 
     // Always pass through the connecting state, even if the audio channel is
     // already opened. ContinueWakeWordInvoke() rejects any other state, so
@@ -859,14 +861,14 @@ void Application::BeginWakeWordInvoke(const std::string& wake_word) {
     if (!protocol_->IsAudioChannelOpened()) {
         // Schedule to let the state change be processed first (UI update),
         // then continue with OpenAudioChannel which may block for ~1 second
-        Schedule([this, wake_word]() { ContinueWakeWordInvoke(wake_word); });
+        Schedule([this, wake_word, include_audio]() { ContinueWakeWordInvoke(wake_word, include_audio); });
         return;
     }
     // Channel already opened, continue directly
-    ContinueWakeWordInvoke(wake_word);
+    ContinueWakeWordInvoke(wake_word, include_audio);
 }
 
-void Application::ContinueWakeWordInvoke(const std::string& wake_word) {
+void Application::ContinueWakeWordInvoke(const std::string& wake_word, bool include_audio) {
     // Check state again in case it was changed during scheduling
     if (GetDeviceState() != kDeviceStateConnecting) {
         return;
@@ -884,6 +886,13 @@ void Application::ContinueWakeWordInvoke(const std::string& wake_word) {
             SetDeviceState(kDeviceStateIdle);
             return;
         }
+    }
+
+    if (!include_audio) {
+        ESP_LOGI(TAG, "Device text event: %s", wake_word.c_str());
+        protocol_->SendWakeWordDetected(wake_word);
+        SetListeningMode(GetDefaultListeningMode());
+        return;
     }
 
     ESP_LOGI(TAG, "Wake word detected: %s", wake_word.c_str());
@@ -1115,6 +1124,22 @@ void Application::WakeWordInvoke(const std::string& wake_word) {
             }
         });
     }
+}
+
+void Application::InvokeText(const std::string& text) {
+    Schedule([this, text]() {
+        if (!protocol_) {
+            return;
+        }
+        if (GetDeviceState() == kDeviceStateIdle) {
+            BeginWakeWordInvoke(text, false);
+        } else if (GetDeviceState() == kDeviceStateListening && protocol_->IsAudioChannelOpened()) {
+            // The existing conversation can accept the same short text event.
+            // Leave listening active so normal speech and TTS transitions still work.
+            ESP_LOGI(TAG, "Device text event: %s", text.c_str());
+            protocol_->SendWakeWordDetected(text);
+        }
+    });
 }
 
 bool Application::CanEnterSleepMode() {

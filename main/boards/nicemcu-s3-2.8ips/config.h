@@ -39,4 +39,12 @@
 #define DISPLAY_BACKLIGHT_PIN GPIO_NUM_45
 #define DISPLAY_BACKLIGHT_OUTPUT_INVERT false
 
+// Capacitive touch controller (reset is shared with the ESP32).
+// Tested board uses CST816-compatible I2C address 0x15; early manual lists FT6336G.
+#define TOUCH_SDA_GPIO GPIO_NUM_17
+#define TOUCH_SCL_GPIO GPIO_NUM_18
+#define TOUCH_INT_GPIO GPIO_NUM_8
+#define TOUCH_CST816_ADDRESS 0x15
+#define TOUCH_FT6336_ADDRESS 0x38
+
 #endif  // _BOARD_CONFIG_H_
