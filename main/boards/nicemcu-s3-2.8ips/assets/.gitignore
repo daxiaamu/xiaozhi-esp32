@@ -1,0 +1,3 @@
+# Required, licensed stroke data is a board source asset rather than a build output.
+!hanzi_strokes.bin
+!font_noto_sans_common_20_4.bin

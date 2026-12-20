@@ -658,6 +658,7 @@ elseif(CONFIG_BOARD_TYPE_NICEMCU_S3_2_8IPS)
     set(BUILTIN_TEXT_FONT font_noto_sans_basic_20_4)
     set(BUILTIN_ICON_FONT font_material_symbols_20_4)
     set(DEFAULT_EMOJI_COLLECTION otto-gif)
+    set(DEFAULT_ASSETS_EXTRA_FILES "${CMAKE_CURRENT_SOURCE_DIR}/boards/${BOARD_DIR}/assets")
 elseif(CONFIG_BOARD_TYPE_XINGZHI_CUBE_0_85TFT_WIFI)
     set(BOARD_DIR "nologo/xingzhi-cube-0.85tft-wifi")
     set(BUILTIN_TEXT_FONT font_noto_sans_basic_16_4)
@@ -1031,6 +1032,11 @@ if(CONFIG_IDF_TARGET_ESP32S3)
 endif()
 
 set(MAIN_PRIV_REQUIRES_EXTRA "")
+# MINIMAL_BUILD collects dependencies before board Kconfig symbols are loaded.
+# Only the NiceMCU board's poetry player references this client.
+if(IDF_TARGET STREQUAL "esp32s3")
+    list(APPEND MAIN_PRIV_REQUIRES_EXTRA esp_http_client)
+endif()
 if(BOARD_TYPE STREQUAL "m5stack-stick-s3")
     list(APPEND MAIN_PRIV_REQUIRES_EXTRA
         m5stack__m5pm1
@@ -1243,6 +1249,13 @@ function(build_default_assets_bin)
     # Add default assets extra files if defined
     if(DEFAULT_ASSETS_EXTRA_FILES)
         list(APPEND BUILD_ARGS "--extra_files" "${DEFAULT_ASSETS_EXTRA_FILES}")
+        if(CONFIG_BOARD_TYPE_NICEMCU_S3_2_8IPS)
+            list(APPEND DEFAULT_ASSETS_DEPENDENCIES
+                "${DEFAULT_ASSETS_EXTRA_FILES}/hanzi_strokes.bin"
+                "${DEFAULT_ASSETS_EXTRA_FILES}/font_noto_sans_common_20_4.bin"
+                "${DEFAULT_ASSETS_EXTRA_FILES}/NOTO-OFL.txt"
+                "${DEFAULT_ASSETS_EXTRA_FILES}/ARPHICPL.TXT")
+        endif()
     endif()
 
     list(APPEND BUILD_ARGS "--esp_sr_model_path" "${ESP_SR_MODEL_PATH}")

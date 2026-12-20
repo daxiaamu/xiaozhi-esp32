@@ -7,6 +7,7 @@
 #include <esp_timer.h>
 
 #include <string>
+#include <atomic>
 #include <mutex>
 #include <deque>
 #include <memory>
@@ -117,6 +118,11 @@ public:
     AecMode GetAecMode() const { return aec_mode_; }
     void PlaySound(const std::string_view& sound);
     AudioService& GetAudioService() { return audio_service_; }
+    // Main-task arbitration for device-hosted educational audio.
+    bool BeginLocalPlayback();
+    void CancelLocalPlayback();
+    void EndLocalPlayback();
+    bool IsLocalPlaybackActive() const { return local_playback_active_.load(); }
     
     /**
      * Reset protocol resources (thread-safe)
@@ -145,6 +151,7 @@ private:
 
     bool has_server_time_ = false;
     bool aborted_ = false;
+    std::atomic<bool> local_playback_active_{false};
     bool assets_version_checked_ = false;
     bool play_popup_on_listening_ = false;  // Flag to play popup sound after state changes to listening
     bool pending_listening_start_ = false;  // Waiting for playback to drain before starting listening (auto mode)

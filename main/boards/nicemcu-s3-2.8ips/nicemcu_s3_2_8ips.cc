@@ -2,7 +2,8 @@
 #include "button.h"
 #include "codecs/no_audio_codec.h"
 #include "config.h"
-#include "display/lcd_display.h"
+#include "nicemcu_display.h"
+#include "poetry_player.h"
 #include "led/circular_strip.h"
 #include "mcp_server.h"
 #include "settings.h"
@@ -24,54 +25,11 @@
 
 #define TAG "NiceMcuTouch"
 
-class NiceMcuEyesDisplay : public SpiLcdDisplay {
-public:
-    using SpiLcdDisplay::SpiLcdDisplay;
-
-    void SetEmotion(const char* emotion) override {
-        base_emotion_ = emotion;
-        ClearTouchPosition();
-        SpiLcdDisplay::SetEmotion(emotion);
-    }
-
-    void ShowTouchReaction(const char* emotion, int x = 0, int y = 0) {
-        if (!IsSetupUICalled()) {
-            return;
-        }
-        if (touch_emotion_ == nullptr || std::strcmp(touch_emotion_, emotion) != 0) {
-            SpiLcdDisplay::SetEmotion(emotion);
-            touch_emotion_ = emotion;
-        }
-        DisplayLockGuard lock(this);
-        if (emoji_box_) {
-            lv_obj_align(emoji_box_, LV_ALIGN_CENTER, x, y);
-        }
-    }
-
-    void EndTouchReaction() {
-        if (touch_emotion_) {
-            ClearTouchPosition();
-            SpiLcdDisplay::SetEmotion(base_emotion_.c_str());
-        }
-    }
-
-private:
-    const char* touch_emotion_ = nullptr;
-    std::string base_emotion_ = "neutral";
-
-    void ClearTouchPosition() {
-        DisplayLockGuard lock(this);
-        touch_emotion_ = nullptr;
-        if (emoji_box_) {
-            lv_obj_align(emoji_box_, LV_ALIGN_CENTER, 0, 0);
-        }
-    }
-};
-
 class NiceMcuS3IpsBoard : public WifiBoard {
 private:
     Button boot_button_;
     NiceMcuEyesDisplay* display_ = nullptr;
+    std::unique_ptr<PoetryPlayer> poetry_player_;
     i2c_master_bus_handle_t touch_bus_ = nullptr;
     i2c_master_dev_handle_t touch_device_ = nullptr;
     uint8_t touch_address_ = TOUCH_CST816_ADDRESS;
@@ -517,6 +475,9 @@ public:
         InitializeButtons();
         GetBacklight()->RestoreBrightness();
         RegisterTouchTool();
+        display_->RegisterDisplayTools();
+        poetry_player_ = std::make_unique<PoetryPlayer>(display_);
+        poetry_player_->RegisterTools();
         InitializeTouch();
     }
 

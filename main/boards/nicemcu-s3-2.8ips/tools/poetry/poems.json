@@ -1,0 +1,199 @@
+[
+  {
+    "id":"jing_ye_si","title":"静夜思","author":"李白","dynasty":"唐",
+    "lines":[
+      ["床前明月光，","chuang2 qian2 ming2 yue4 guang1"],
+      ["疑是地上霜。","yi2 shi4 di4 shang4 shuang1"],
+      ["举头望明月，","ju3 tou2 wang4 ming2 yue4"],
+      ["低头思故乡。","di1 tou2 si1 gu4 xiang1"]
+    ]
+  },
+  {
+    "id":"chun_xiao","title":"春晓","author":"孟浩然","dynasty":"唐",
+    "lines":[
+      ["春眠不觉晓，","chun1 mian2 bu4 jue2 xiao3"],
+      ["处处闻啼鸟。","chu4 chu4 wen2 ti2 niao3"],
+      ["夜来风雨声，","ye4 lai2 feng1 yu3 sheng1"],
+      ["花落知多少。","hua1 luo4 zhi1 duo1 shao3"]
+    ]
+  },
+  {
+    "id":"yong_e","title":"咏鹅","author":"骆宾王","dynasty":"唐",
+    "lines":[
+      ["鹅，鹅，鹅，","e2 e2 e2"],
+      ["曲项向天歌。","qu1 xiang4 xiang4 tian1 ge1"],
+      ["白毛浮绿水，","bai2 mao2 fu2 lv4 shui3"],
+      ["红掌拨清波。","hong2 zhang3 bo1 qing1 bo1"]
+    ]
+  },
+  {
+    "id":"zao_fa_bai_di_cheng","title":"早发白帝城","author":"李白","dynasty":"唐",
+    "aliases":["下江陵"],
+    "lines":[
+      ["朝辞白帝彩云间，","zhao1 ci2 bai2 di4 cai3 yun2 jian1"],
+      ["千里江陵一日还。","qian1 li3 jiang1 ling2 yi2 ri4 huan2"],
+      ["两岸猿声啼不住，","liang3 an4 yuan2 sheng1 ti2 bu2 zhu4"],
+      ["轻舟已过万重山。","qing1 zhou1 yi3 guo4 wan4 chong2 shan1"]
+    ]
+  },
+  {
+    "id":"deng_guan_que_lou","title":"登鹳雀楼","author":"王之涣","dynasty":"唐",
+    "lines":[
+      ["白日依山尽，","bai2 ri4 yi1 shan1 jin4"],
+      ["黄河入海流。","huang2 he2 ru4 hai3 liu2"],
+      ["欲穷千里目，","yu4 qiong2 qian1 li3 mu4"],
+      ["更上一层楼。","geng4 shang4 yi4 ceng2 lou2"]
+    ]
+  },
+  {
+    "id":"jiang_xue","title":"江雪","author":"柳宗元","dynasty":"唐",
+    "lines":[
+      ["千山鸟飞绝，","qian1 shan1 niao3 fei1 jue2"],
+      ["万径人踪灭。","wan4 jing4 ren2 zong1 mie4"],
+      ["孤舟蓑笠翁，","gu1 zhou1 suo1 li4 weng1"],
+      ["独钓寒江雪。","du2 diao4 han2 jiang1 xue3"]
+    ]
+  },
+  {
+    "id":"min_nong_2","title":"悯农（其二）","author":"李绅","dynasty":"唐",
+    "aliases":["悯农","锄禾"],
+    "lines":[
+      ["锄禾日当午，","chu2 he2 ri4 dang1 wu3"],
+      ["汗滴禾下土。","han4 di1 he2 xia4 tu3"],
+      ["谁知盘中餐，","shui2 zhi1 pan2 zhong1 can1"],
+      ["粒粒皆辛苦。","li4 li4 jie1 xin1 ku3"]
+    ]
+  },
+  {
+    "id":"jue_ju","title":"绝句","author":"杜甫","dynasty":"唐",
+    "aliases":["两个黄鹂鸣翠柳"],
+    "lines":[
+      ["两个黄鹂鸣翠柳，","liang3 ge4 huang2 li2 ming2 cui4 liu3"],
+      ["一行白鹭上青天。","yi4 hang2 bai2 lu4 shang4 qing1 tian1"],
+      ["窗含西岭千秋雪，","chuang1 han2 xi1 ling3 qian1 qiu1 xue3"],
+      ["门泊东吴万里船。","men2 bo2 dong1 wu2 wan4 li3 chuan2"]
+    ]
+  },
+  {
+    "id":"zeng_wang_lun","title":"赠汪伦","author":"李白","dynasty":"唐",
+    "lines":[
+      ["李白乘舟将欲行，","li3 bai2 cheng2 zhou1 jiang1 yu4 xing2"],
+      ["忽闻岸上踏歌声。","hu1 wen2 an4 shang4 ta4 ge1 sheng1"],
+      ["桃花潭水深千尺，","tao2 hua1 tan2 shui3 shen1 qian1 chi3"],
+      ["不及汪伦送我情。","bu4 ji2 wang1 lun2 song4 wo3 qing2"]
+    ]
+  },
+  {
+    "id":"wang_lu_shan_pu_bu","title":"望庐山瀑布","author":"李白","dynasty":"唐",
+    "lines":[
+      ["日照香炉生紫烟，","ri4 zhao4 xiang1 lu2 sheng1 zi3 yan1"],
+      ["遥看瀑布挂前川。","yao2 kan4 pu4 bu4 gua4 qian2 chuan1"],
+      ["飞流直下三千尺，","fei1 liu2 zhi2 xia4 san1 qian1 chi3"],
+      ["疑是银河落九天。","yi2 shi4 yin2 he2 luo4 jiu3 tian1"]
+    ]
+  },
+  {
+    "id":"you_zi_yin","title":"游子吟","author":"孟郊","dynasty":"唐",
+    "lines":[
+      ["慈母手中线，","ci2 mu3 shou3 zhong1 xian4"],
+      ["游子身上衣。","you2 zi3 shen1 shang4 yi1"],
+      ["临行密密缝，","lin2 xing2 mi4 mi4 feng2"],
+      ["意恐迟迟归。","yi4 kong3 chi2 chi2 gui1"],
+      ["谁言寸草心，","shui2 yan2 cun4 cao3 xin1"],
+      ["报得三春晖。","bao4 de2 san1 chun1 hui1"]
+    ]
+  },
+  {
+    "id":"xun_yin_zhe_bu_yu","title":"寻隐者不遇","author":"贾岛","dynasty":"唐",
+    "lines":[
+      ["松下问童子，","song1 xia4 wen4 tong2 zi3"],
+      ["言师采药去。","yan2 shi1 cai3 yao4 qu4"],
+      ["只在此山中，","zhi3 zai4 ci3 shan1 zhong1"],
+      ["云深不知处。","yun2 shen1 bu4 zhi1 chu4"]
+    ]
+  },
+  {
+    "id":"suo_jian","title":"所见","author":"袁枚","dynasty":"清",
+    "lines":[
+      ["牧童骑黄牛，","mu4 tong2 qi2 huang2 niu2"],
+      ["歌声振林樾。","ge1 sheng1 zhen4 lin2 yue4"],
+      ["意欲捕鸣蝉，","yi4 yu4 bu3 ming2 chan2"],
+      ["忽然闭口立。","hu1 ran2 bi4 kou3 li4"]
+    ]
+  },
+  {
+    "id":"qing_ming","title":"清明","author":"杜牧","dynasty":"唐",
+    "lines":[
+      ["清明时节雨纷纷，","qing1 ming2 shi2 jie2 yu3 fen1 fen1"],
+      ["路上行人欲断魂。","lu4 shang4 xing2 ren2 yu4 duan4 hun2"],
+      ["借问酒家何处有，","jie4 wen4 jiu3 jia1 he2 chu4 you3"],
+      ["牧童遥指杏花村。","mu4 tong2 yao2 zhi3 xing4 hua1 cun1"]
+    ]
+  },
+  {
+    "id":"cun_ju","title":"村居","author":"高鼎","dynasty":"清",
+    "lines":[
+      ["草长莺飞二月天，","cao3 zhang3 ying1 fei1 er4 yue4 tian1"],
+      ["拂堤杨柳醉春烟。","fu2 di1 yang2 liu3 zui4 chun1 yan1"],
+      ["儿童散学归来早，","er2 tong2 san4 xue2 gui1 lai2 zao3"],
+      ["忙趁东风放纸鸢。","mang2 chen4 dong1 feng1 fang4 zhi3 yuan1"]
+    ]
+  },
+  {
+    "id":"xiao_chi","title":"小池","author":"杨万里","dynasty":"宋",
+    "lines":[
+      ["泉眼无声惜细流，","quan2 yan3 wu2 sheng1 xi1 xi4 liu2"],
+      ["树阴照水爱晴柔。","shu4 yin1 zhao4 shui3 ai4 qing2 rou2"],
+      ["小荷才露尖尖角，","xiao3 he2 cai2 lu4 jian1 jian1 jiao3"],
+      ["早有蜻蜓立上头。","zao3 you3 qing1 ting2 li4 shang4 tou2"]
+    ]
+  },
+  {
+    "id":"shan_xing","title":"山行","author":"杜牧","dynasty":"唐",
+    "lines":[
+      ["远上寒山石径斜，","yuan3 shang4 han2 shan1 shi2 jing4 xie2"],
+      ["白云生处有人家。","bai2 yun2 sheng1 chu4 you3 ren2 jia1"],
+      ["停车坐爱枫林晚，","ting2 che1 zuo4 ai4 feng1 lin2 wan3"],
+      ["霜叶红于二月花。","shuang1 ye4 hong2 yu2 er4 yue4 hua1"]
+    ]
+  },
+  {
+    "id":"wang_tian_men_shan","title":"望天门山","author":"李白","dynasty":"唐",
+    "lines":[
+      ["天门中断楚江开，","tian1 men2 zhong1 duan4 chu3 jiang1 kai1"],
+      ["碧水东流至此回。","bi4 shui3 dong1 liu2 zhi4 ci3 hui2"],
+      ["两岸青山相对出，","liang3 an4 qing1 shan1 xiang1 dui4 chu1"],
+      ["孤帆一片日边来。","gu1 fan1 yi2 pian4 ri4 bian1 lai2"]
+    ]
+  },
+  {
+    "id":"ti_xi_lin_bi","title":"题西林壁","author":"苏轼","dynasty":"宋",
+    "lines":[
+      ["横看成岭侧成峰，","heng2 kan4 cheng2 ling3 ce4 cheng2 feng1"],
+      ["远近高低各不同。","yuan3 jin4 gao1 di1 ge4 bu4 tong2"],
+      ["不识庐山真面目，","bu4 shi2 lu2 shan1 zhen1 mian4 mu4"],
+      ["只缘身在此山中。","zhi3 yuan2 shen1 zai4 ci3 shan1 zhong1"]
+    ]
+  },
+  {
+    "id":"jiang_nan","title":"江南","author":"汉乐府","dynasty":"汉",
+    "lines":[
+      ["江南可采莲，","jiang1 nan2 ke3 cai3 lian2"],
+      ["莲叶何田田。","lian2 ye4 he2 tian2 tian2"],
+      ["鱼戏莲叶间。","yu2 xi4 lian2 ye4 jian1"],
+      ["鱼戏莲叶东，","yu2 xi4 lian2 ye4 dong1"],
+      ["鱼戏莲叶西，","yu2 xi4 lian2 ye4 xi1"],
+      ["鱼戏莲叶南，","yu2 xi4 lian2 ye4 nan2"],
+      ["鱼戏莲叶北。","yu2 xi4 lian2 ye4 bei3"]
+    ]
+  },
+  {
+    "id":"chun_ri","title":"春日","author":"朱熹","dynasty":"宋",
+    "lines":[
+      ["胜日寻芳泗水滨，","sheng4 ri4 xun2 fang1 si4 shui3 bin1"],
+      ["无边光景一时新。","wu2 bian1 guang1 jing3 yi4 shi2 xin1"],
+      ["等闲识得东风面，","deng3 xian2 shi2 de2 dong1 feng1 mian4"],
+      ["万紫千红总是春。","wan4 zi3 qian1 hong2 zong3 shi4 chun1"]
+    ]
+  }
+]

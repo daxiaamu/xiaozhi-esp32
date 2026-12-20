@@ -225,7 +225,7 @@ void Application::Run() {
 
         if (bits & MAIN_EVENT_SEND_AUDIO) {
             while (auto packet = audio_service_.PopPacketFromSendQueue()) {
-                if (protocol_ && !protocol_->SendAudio(std::move(packet))) {
+                if (!IsLocalPlaybackActive() && protocol_ && !protocol_->SendAudio(std::move(packet))) {
                     // Drop the remaining packets. Leaving them in the queue would
                     // stall the Opus codec task (it waits for queue space), which in
                     // turn deadlocks the whole audio input pipeline, as no new
@@ -516,7 +516,7 @@ void Application::InitializeProtocol() {
     });
 
     protocol_->OnIncomingAudio([this](std::unique_ptr<AudioStreamPacket> packet) {
-        if (GetDeviceState() == kDeviceStateSpeaking) {
+        if (!IsLocalPlaybackActive() && GetDeviceState() == kDeviceStateSpeaking) {
             audio_service_.PushPacketToDecodeQueue(std::move(packet));
         }
     });
@@ -534,6 +534,7 @@ void Application::InitializeProtocol() {
     protocol_->OnAudioChannelClosed([this, &board]() {
         board.SetPowerSaveLevel(PowerSaveLevel::LOW_POWER);
         Schedule([this]() {
+            if (protocol_ && protocol_->IsAudioChannelOpened()) return;
             auto display = Board::GetInstance().GetDisplay();
             display->SetChatMessage("system", "");
             SetDeviceState(kDeviceStateIdle);
@@ -548,17 +549,22 @@ void Application::InitializeProtocol() {
             return;
         }
         if (strcmp(type->valuestring, "tts") == 0) {
+            if (IsLocalPlaybackActive()) {
+                return;
+            }
             auto state = cJSON_GetObjectItem(root, "state");
             if (!cJSON_IsString(state)) {
                 return;
             }
             if (strcmp(state->valuestring, "start") == 0) {
                 Schedule([this]() {
+                    if (IsLocalPlaybackActive()) return;
                     aborted_ = false;
                     SetDeviceState(kDeviceStateSpeaking);
                 });
             } else if (strcmp(state->valuestring, "stop") == 0) {
                 Schedule([this]() {
+                    if (IsLocalPlaybackActive()) return;
                     if (GetDeviceState() == kDeviceStateSpeaking) {
                         if (listening_mode_ == kListeningModeManualStop) {
                             SetDeviceState(kDeviceStateIdle);
@@ -704,6 +710,7 @@ void Application::StartListening() { xEventGroupSetBits(event_group_, MAIN_EVENT
 void Application::StopListening() { xEventGroupSetBits(event_group_, MAIN_EVENT_STOP_LISTENING); }
 
 void Application::HandleToggleChatEvent() {
+    CancelLocalPlayback();
     auto state = GetDeviceState();
 
     if (state == kDeviceStateActivating) {
@@ -763,6 +770,7 @@ void Application::ContinueOpenAudioChannel(ListeningMode mode) {
 }
 
 void Application::HandleStartListeningEvent() {
+    CancelLocalPlayback();
     auto state = GetDeviceState();
 
     if (state == kDeviceStateActivating) {
@@ -809,6 +817,7 @@ void Application::HandleStopListeningEvent() {
 }
 
 void Application::HandleWakeWordDetectedEvent() {
+    CancelLocalPlayback();
     if (!protocol_) {
         return;
     }
@@ -1128,6 +1137,7 @@ void Application::WakeWordInvoke(const std::string& wake_word) {
 
 void Application::InvokeText(const std::string& text) {
     Schedule([this, text]() {
+        CancelLocalPlayback();
         if (!protocol_) {
             return;
         }
@@ -1143,6 +1153,9 @@ void Application::InvokeText(const std::string& text) {
 }
 
 bool Application::CanEnterSleepMode() {
+    if (IsLocalPlaybackActive()) {
+        return false;
+    }
     if (GetDeviceState() != kDeviceStateIdle) {
         return false;
     }
@@ -1203,6 +1216,42 @@ void Application::SetAecMode(AecMode mode) {
 }
 
 void Application::PlaySound(const std::string_view& sound) { audio_service_.PlaySound(sound); }
+
+bool Application::BeginLocalPlayback() {
+    const auto state = GetDeviceState();
+    if (IsLocalPlaybackActive() || !audio_service_.IsPlaybackIdle() || IsVoiceDetected() ||
+        (state != kDeviceStateIdle && state != kDeviceStateListening)) {
+        return false;
+    }
+    local_playback_active_.store(true);
+    pending_listening_start_ = false;
+    SetDeviceState(kDeviceStateIdle);
+    audio_service_.EnableVoiceProcessing(false);
+    audio_service_.EnableWakeWordDetection(true);
+    audio_service_.ResetDecoder();
+    return true;
+}
+
+void Application::EndLocalPlayback() {
+    if (!local_playback_active_.exchange(false)) return;
+    if (!protocol_ || GetDeviceState() != kDeviceStateIdle) return;
+
+    // Resume the conversation after the last verse has drained. Reuse the
+    // existing session when possible so follow-up questions retain context.
+    const auto mode = GetDefaultListeningMode();
+    if (protocol_->IsAudioChannelOpened()) {
+        SetListeningMode(mode);
+    } else {
+        SetDeviceState(kDeviceStateConnecting);
+        Schedule([this, mode]() { ContinueOpenAudioChannel(mode); });
+    }
+}
+
+void Application::CancelLocalPlayback() {
+    if (local_playback_active_.exchange(false)) {
+        audio_service_.ResetDecoder();
+    }
+}
 
 void Application::ResetProtocol() {
     Schedule([this]() {
